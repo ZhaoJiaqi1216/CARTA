@@ -1,0 +1,26 @@
+{
+  "ptv3": {
+    "repo": "Pointcept/PointTransformerV3",
+    "rev": "4e277e6802eb3a6299fd71f707394d918b96f5fc"
+  },
+  "spt": {
+    "repo": "drprojects/superpoint_transformer",
+    "rev": "8519525674c1606efdbc98f52ea23aa671f7cbb6"
+  },
+  "pointnext": {
+    "repo": "guochengqian/PointNeXt",
+    "rev": "b7ec10fd8b9acdb1c3b18e557f0d3465eb919164"
+  },
+  "openpoints": {
+    "repo": "guochengqian/openpoints",
+    "rev": "bc778ec20c51fa9a72861c0ffe32718815367b6a"
+  },
+  "litept": {
+    "repo": "prs-eth/LitePT",
+    "rev": "436d04801c8151faebe66a1b2d368a9711e7e6aa"
+  },
+  "dgcnn": {
+    "repo": "antao97/dgcnn.pytorch",
+    "rev": "07d534c2702905010ec9991619f552d8cacae45b"
+  }
+}

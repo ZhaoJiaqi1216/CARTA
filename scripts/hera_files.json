@@ -1,0 +1,30 @@
+[
+  {
+    "dataset": "hera",
+    "path": "data/hera/Box_Evaluation.txt",
+    "url": "https://data.mendeley.com/public-files/datasets/ydpn8xnx24/files/24f76c02-81e2-4c85-98ef-f2f17648728b/file_downloaded",
+    "size": 8181362,
+    "sha256": "5ad92d057df937f92de27e13ff948ca80ac4d31d050d49406df1d33f402acc36"
+  },
+  {
+    "dataset": "hera",
+    "path": "data/hera/Box_Test.txt",
+    "url": "https://data.mendeley.com/public-files/datasets/ydpn8xnx24/files/f8b53c02-64c5-4a75-8622-2b4173c0ea04/file_downloaded",
+    "size": 24276536,
+    "sha256": "b624d825046e249b7d851f37a61b0d8289cf105e29ec20d8168c4335dd4ddb38"
+  },
+  {
+    "dataset": "hera",
+    "path": "data/hera/Box_Training.txt",
+    "url": "https://data.mendeley.com/public-files/datasets/ydpn8xnx24/files/013e4874-e30d-49a9-a823-ecc871d0534e/file_downloaded",
+    "size": 5333965,
+    "sha256": "0ea2b2caab883873b18233b418d735ebb34a2f023d0015e460ce8bc436c15aaf"
+  },
+  {
+    "dataset": "hera",
+    "path": "data/hera/Features_Index.txt",
+    "url": "https://data.mendeley.com/public-files/datasets/ydpn8xnx24/files/d6e3e8e3-0bfc-4ce7-b602-973fcf5e5799/file_downloaded",
+    "size": 19,
+    "sha256": "3673e7e13740a0c651e0424b6f9359d2799bca88187956ee3f52a690323c9e5b"
+  }
+]

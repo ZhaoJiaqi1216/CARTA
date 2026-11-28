@@ -1,0 +1,67 @@
+[
+  {
+    "dataset": "imagespc",
+    "path": "data/imagespc/1_SC/2_PointCloud/1_point_cloud.txt",
+    "url": "https://huggingface.co/datasets/heig-vd-geo/ImagesAndPointCloudsCulturalHeritageDataset/resolve/0a15cffbf0c0ab505b4844f88bdbbfcc494e17d9/1_SC/2_PointCloud/1_point_cloud.txt",
+    "size": 1473791852,
+    "sha256": "3dfde9843d00eb579d5253fa8bd7491436006155a6a5243f75e8ec151a960b2d"
+  },
+  {
+    "dataset": "imagespc",
+    "path": "data/imagespc/1_SC/2_PointCloud/2_transformation_matrix.txt",
+    "url": "https://huggingface.co/datasets/heig-vd-geo/ImagesAndPointCloudsCulturalHeritageDataset/resolve/0a15cffbf0c0ab505b4844f88bdbbfcc494e17d9/1_SC/2_PointCloud/2_transformation_matrix.txt",
+    "size": 75
+  },
+  {
+    "dataset": "imagespc",
+    "path": "data/imagespc/2_OSA/2_PointCloud/1_point_cloud.txt",
+    "url": "https://huggingface.co/datasets/heig-vd-geo/ImagesAndPointCloudsCulturalHeritageDataset/resolve/0a15cffbf0c0ab505b4844f88bdbbfcc494e17d9/2_OSA/2_PointCloud/1_point_cloud.txt",
+    "size": 622148040,
+    "sha256": "eeaf922e32fc55d70c1aa3863589161dc7cad53f0cf12347b9d4529b7c98e5c3"
+  },
+  {
+    "dataset": "imagespc",
+    "path": "data/imagespc/2_OSA/2_PointCloud/2_transformation_matrix.txt",
+    "url": "https://huggingface.co/datasets/heig-vd-geo/ImagesAndPointCloudsCulturalHeritageDataset/resolve/0a15cffbf0c0ab505b4844f88bdbbfcc494e17d9/2_OSA/2_PointCloud/2_transformation_matrix.txt",
+    "size": 75
+  },
+  {
+    "dataset": "imagespc",
+    "path": "data/imagespc/3_SS/2_PointCloud/1_point_cloud.txt",
+    "url": "https://huggingface.co/datasets/heig-vd-geo/ImagesAndPointCloudsCulturalHeritageDataset/resolve/0a15cffbf0c0ab505b4844f88bdbbfcc494e17d9/3_SS/2_PointCloud/1_point_cloud.txt",
+    "size": 601318797,
+    "sha256": "f453b9b5e0b3ca9070fb92593a8bbc89bba3dae3f0d84506742ccca36a57a916"
+  },
+  {
+    "dataset": "imagespc",
+    "path": "data/imagespc/3_SS/2_PointCloud/2_transformation_matrix.txt",
+    "url": "https://huggingface.co/datasets/heig-vd-geo/ImagesAndPointCloudsCulturalHeritageDataset/resolve/0a15cffbf0c0ab505b4844f88bdbbfcc494e17d9/3_SS/2_PointCloud/2_transformation_matrix.txt",
+    "size": 76
+  },
+  {
+    "dataset": "imagespc",
+    "path": "data/imagespc/4_CG/2_PointCloud/1_point_cloud.txt",
+    "url": "https://huggingface.co/datasets/heig-vd-geo/ImagesAndPointCloudsCulturalHeritageDataset/resolve/0a15cffbf0c0ab505b4844f88bdbbfcc494e17d9/4_CG/2_PointCloud/1_point_cloud.txt",
+    "size": 1740530567,
+    "sha256": "84084ecc83fd69a1c3004400cf737ab13d728d5e2790b83f47d81cbb2ca3d545"
+  },
+  {
+    "dataset": "imagespc",
+    "path": "data/imagespc/4_CG/2_PointCloud/2_transformation_matrix.txt",
+    "url": "https://huggingface.co/datasets/heig-vd-geo/ImagesAndPointCloudsCulturalHeritageDataset/resolve/0a15cffbf0c0ab505b4844f88bdbbfcc494e17d9/4_CG/2_PointCloud/2_transformation_matrix.txt",
+    "size": 73
+  },
+  {
+    "dataset": "imagespc",
+    "path": "data/imagespc/5_CB/2_PointCloud/1_point_cloud.txt",
+    "url": "https://huggingface.co/datasets/heig-vd-geo/ImagesAndPointCloudsCulturalHeritageDataset/resolve/0a15cffbf0c0ab505b4844f88bdbbfcc494e17d9/5_CB/2_PointCloud/1_point_cloud.txt",
+    "size": 942139008,
+    "sha256": "7ca261739721452d1fcce71e5dbacad8a2e6ffecf8b56d74e7e2342eafc5a58e"
+  },
+  {
+    "dataset": "imagespc",
+    "path": "data/imagespc/5_CB/2_PointCloud/2_transformation_matrix.txt",
+    "url": "https://huggingface.co/datasets/heig-vd-geo/ImagesAndPointCloudsCulturalHeritageDataset/resolve/0a15cffbf0c0ab505b4844f88bdbbfcc494e17d9/5_CB/2_PointCloud/2_transformation_matrix.txt",
+    "size": 121
+  }
+]
