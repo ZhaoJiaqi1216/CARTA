@@ -16,7 +16,7 @@ from plot_hera_predictions import project
 from prepare_points import LABELS
 
 MODELS = {'dgcnn': 'DGCNN', 'pointnext': 'PointNeXt-L', 'litept': 'LitePT-S',
-          'spt': 'SPT-2', 'ptv3': 'PTv3', 'carta': 'CARTA + gate'}
+          'spt': 'SPT-2', 'ptv3': 'PTv3', 'carta': 'CARTA'}
 COLORS = np.array(['#bc6944', '#8064aa', '#4585b4', '#dcac42', '#4e8b77'])
 ERROR_COLORS = np.array(['#d6d9dc', '#594569', '#007c67', '#bc3e68'])
 
@@ -149,9 +149,9 @@ def main(data, out):
         codes = np.select([~base_ok & ~full_ok, ~base_ok & full_ok, base_ok & ~full_ok],
                           [1, 2, 3], default=0)
         changes[name] = np.bincount(codes, minlength=4).tolist()
-        label(axes[i], i, MODELS[name]+' / CARTA + gate')
+        label(axes[i], i, MODELS[name]+' / CARTA')
         scatter(axes[i], u, v, order, ERROR_COLORS[codes], 2.0)
-    key(fig, ERROR_COLORS, ['Both correct','Both wrong','Only CARTA + gate correct','Only baseline correct'])
+    key(fig, ERROR_COLORS, ['Both correct','Both wrong','Only CARTA correct','Only baseline correct'])
     save(fig,out,'03_pointwise_errors')
     export_ply(arrays, out)
     stats = {}

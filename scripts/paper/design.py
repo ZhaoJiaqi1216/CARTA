@@ -4,8 +4,23 @@ from pathlib import Path
 ROOT = Path('carta/paper')
 SEEDS = (17, 29, 43)
 DATASETS = ('hera', '3dita', 'imagespc')
-ARMS = {'no_identity': (.2, {'pair_identity': False}), 'no_gate': (.2, {'margin_gate': False}),
-        'no_aux': (0., {}), 'reference': (.2, {})}
+# The main run is a train_carta.py stage. Named controls use worker.py.
+MAIN_STAGE = 'carta'
+MAIN_OPTIONS = dict(k=8, tau=0.60, pair_identity=True, margin_gate=True)
+AUX_WEIGHT = 0.20
+TABLE_VARIANTS = (MAIN_STAGE, 'candidates', 'regions', 'local', 'no_identity', 'no_gate', 'no_aux')
+
+
+def model_options(control=None):
+    return {**MAIN_OPTIONS, **(control['model'] if control else {})}
+
+
+ARMS = {
+    'no_identity': (AUX_WEIGHT, {'pair_identity': False}),
+    'no_gate': (AUX_WEIGHT, {'margin_gate': False}),
+    'no_aux': (0., {}),
+    'reference': (AUX_WEIGHT, {}),
+}
 ARMS.update({f'lambda{n:02}': (n/100, {}) for n in (5, 10, 35, 50)})
 ARMS.update({'k4': (.2, {'k': 4}), 'k16': (.2, {'k': 16}),
              'tau04': (.2, {'tau': .4}), 'tau08': (.2, {'tau': .8})})
@@ -25,6 +40,7 @@ def design():
             yield ('3dita', arm, 0, seed), ('validation',)
 
 
+# Optional combinations outside the seven table configurations.
 UNGATED_CONTROLS = ('ungated_no_evidence', 'ungated_no_pair_identity')
 ARMS.update({
     'ungated_no_evidence': (.2, {'margin_gate': False}),

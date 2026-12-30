@@ -16,6 +16,7 @@ from carta.evaluation import evaluate,histogram,one_input,to_device
 from carta.model import CARTA,STAGES
 from carta.monitor import Monitor,atomic_json
 from carta.regions import RegionBank
+from paper.design import AUX_WEIGHT, model_options
 from prepare_points import LABELS,GRID
 from train_baseline import Scene,atomic_save,scores,split_names
 
@@ -55,13 +56,19 @@ def train(args,out,control=None):
     steps=640 if ds=='hera' else 3200
     sources=[Path(__file__),*sorted((Path(__file__).parent/'carta').glob('*.py'))]
     sources += [Path(__file__).with_name(x) for x in ('train_baseline.py','backbones.py')]
+    sources.append(Path(__file__).parent/'paper'/'design.py')
     digest=hashlib.sha256(b''.join(p.read_bytes() for p in sources)).hexdigest()
+    options=model_options(control)
+    aux=control['aux'] if control else AUX_WEIGHT
     config=dict(dataset=ds,stage=stage,seed=seed,fold=args.fold,train=training,validation=val,test=test,
                 steps=steps,batch=2,points=2048,grid_metres=GRID,region_divisions=[2,4],
                 feature='XYZ only; region moments computed separately on each scan',backbone=json.loads(Path('scripts/upstream.json').read_text())['ptv3'],
                 optimizer='AdamW, 0.0005 cosine to 2%, weight decay 0.01, grad clip 5',
                 loss='0.8 final CE + 0.2 local CE; local control uses CE',
                 checkpoint='fixed final update',monitor='training every step, tensorboard every 10, raw leaf gradients at step 1, every 40 and final',code_hash=digest)
+    if stage in ('candidates', 'carta'):
+        config['model_options']=options
+    config['auxiliary_weight']=aux if stage!='local' else 0.
     if control:
         config.update(paper_control=control, loss=f"auxiliary weight {control['aux']}")
     path=out/'config.json'
@@ -69,7 +76,7 @@ def train(args,out,control=None):
     atomic_json(path,config)
     torch.manual_seed(seed);np.random.seed(seed);random.seed(seed)
     rng=np.random.default_rng(seed)
-    k=len(LABELS[ds]);net=CARTA(k,stage,**(control['model'] if control else {})).cuda()
+    k=len(LABELS[ds]);net=CARTA(k,stage,**options).cuda()
     opt=torch.optim.AdamW(net.parameters(),lr=.0005,weight_decay=.01)
     ckpt=out/'last.pt';start=0
     if ckpt.exists():
@@ -104,7 +111,6 @@ def train(args,out,control=None):
                 pred=net(*tensors)
                 loss_final=F.cross_entropy(pred['final'].transpose(1,2),y)
                 loss_base=F.cross_entropy(pred['base'].transpose(1,2),y) if net.depth else loss_final
-                aux=control['aux'] if control else .2
                 loss=(1-aux)*loss_final+aux*loss_base if net.depth else loss_final
                 if not torch.isfinite(loss):
                     atomic_json(out/'anomaly.json',dict(step=step,issue='nonfinite loss'))

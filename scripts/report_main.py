@@ -1,4 +1,5 @@
 """Build the main tables from final test confusion matrices on matching held-out points."""
+import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -8,13 +9,15 @@ from time import sleep
 import numpy as np
 
 from benchmark_scope import ACTIVE_DATASETS, SEEDS, fold_count
+from paper.check_tables import record
+from paper.design import MAIN_STAGE, ROOT
 from train_baseline import scores, split_names
 
 
 DATASET_NAMES = {'hera': 'Hera', '3dita': '3DITA', 'imagespc': 'Images and Point Clouds'}
 DATASETS = {ds: DATASET_NAMES[ds] for ds in ACTIVE_DATASETS}
 MODELS = {'pointnext': 'PointNeXt-L', 'dgcnn': 'DGCNN', 'litept': 'LitePT-S',
-          'spt': 'SPT-2', 'ptv3': 'PTv3', 'carta': 'CARTA'}
+          'spt': 'SPT-2', 'ptv3': 'PTv3', MAIN_STAGE: 'CARTA'}
 OUT = Path('carta/reports/main-comparison.md')
 KEYS = ('mIoU', 'mAcc', 'OA')
 
@@ -43,6 +46,7 @@ def summary(values):
 def publish():
     now = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
     lines = ['# Held-out semantic segmentation', '', f'Generated {now}. Scores are percentages.', '']
+    lines.extend([f'CARTA uses stage `{MAIN_STAGE}` with the margin gate enabled.', ''])
     cols = {m: [] for m in MODELS}
     details, interim, coverage = [], [], []
     all_complete = True
@@ -60,13 +64,13 @@ def publish():
             for model in MODELS:
                 for seed in SEEDS:
                     trial = f'fold{fold}_seed{seed}'
-                    if model == 'carta':
-                        result = read(Path('carta/paper/runs')/ds/'no_gate'/trial/'test.json')
-                        if not result:
+                    if model == MAIN_STAGE:
+                        stages = Path('carta/runs')
+                        if not (stages / ds / MAIN_STAGE / trial / 'result.json').is_file():
                             continue
-                        assert (result['dataset'], result['fold'], result['seed']) == (ds, fold, seed)
-                        assert result['arm'] == 'no_gate' and result['split'] == 'test'
-                        assert set(result['scenes']) == set(test)
+                        _, cfg, result = record(ds, MAIN_STAGE, fold, seed, stages, ROOT / 'runs')
+                        if set(cfg['test']) != set(test):
+                            raise ValueError(f'Unexpected test split for {ds}/{MAIN_STAGE}/{trial}')
                     else:
                         result = read(Path('runs')/ds/model/trial/'result.json')
                         if not result:
@@ -121,5 +125,8 @@ def publish():
 
 
 if __name__ == '__main__':
-    while not publish():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--once', action='store_true', help='Write a snapshot and exit')
+    args = parser.parse_args()
+    while not publish() and not args.once:
         sleep(60)

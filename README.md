@@ -37,11 +37,10 @@ envs/bench/bin/python scripts/prepare_points.py imagespc
 
 ## Train and evaluate
 
-The following example trains the paper model on Hera and evaluates the final checkpoint on the held-out region. The configuration name `no_gate` selects a unit-weight candidate update. Training and testing take the same dataset, configuration, fold and seed.
+Train CARTA on Hera and evaluate the final checkpoint on the held-out region. See the [method guide](carta/METHOD.md#model-options) for additional configurations.
 
 ```bash
-envs/bench/bin/python scripts/paper/worker.py hera no_gate 0 17 trained
-envs/bench/bin/python scripts/paper/worker.py hera no_gate 0 17 test
+envs/bench/bin/python scripts/train_carta.py hera carta --fold 0 --seed 17
 
 # DGCNN on the same split
 envs/bench/bin/python scripts/train_baseline.py hera dgcnn --fold 0 --seed 17
@@ -55,16 +54,18 @@ bash scripts/finish_spt_env.sh
 envs/spt/bin/python scripts/train_spt.py hera spt --fold 0 --seed 17
 ```
 
+To summarize the available test scores, run `envs/bench/bin/python scripts/report_main.py --once`.
+
 ## Segment a new scan
 
 Save XYZ coordinates in metres as an `N × 3` NumPy array. Predictions follow the original point order. The output contains `labels`, `confidence` and `class_names` for the trained vocabulary.
 
 ```bash
 envs/bench/bin/python scripts/predict_carta.py \
-  carta/paper/runs/hera/no_gate/fold0_seed17 scan_xyz.npy prediction.npz
+  carta/runs/hera/carta/fold0_seed17 scan_xyz.npy prediction.npz
 ```
 
-The [method guide](carta/METHOD.md) describes the modules, ablations, scoring and gradient monitoring. Downloaded scans, checkpoints, predictions, logs and generated reports are local outputs and are excluded from version control.
+Downloaded scans, checkpoints, predictions, logs and generated reports are local outputs and are excluded from version control.
 
 ## License
 

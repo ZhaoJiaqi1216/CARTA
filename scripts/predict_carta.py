@@ -43,7 +43,7 @@ def predict(run,xyz_file,destination):
         state=torch.load(run/'last.pt',map_location='cpu',weights_only=False)
     if state['step']!=config['steps']:raise ValueError('Select a run that finished training.')
     ds=config['dataset'];classes=LABELS[ds]
-    options = config.get('paper_control', {}).get('model', {})
+    options = config.get('model_options', config.get('paper_control', {}).get('model', {}))
     model = CARTA(len(classes), config['stage'], **options)
     model.load_state_dict(state['model'])
     model.cuda().eval()
